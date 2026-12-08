@@ -2,16 +2,21 @@ import numpy as np
 import scipy.stats as stats
 
 class hyp_tst_lab:
-    def __init__(self,dist):
-        self.dist = dist
+    def __init__(self,data):
+        self.data = data
 
     def sampling(self,data,n):
            return np.random.choice(data,size=n)
-        
+
+    class dist_manager:
+         def __init__(self,hyp_tst_lab):
+                self.h = hyp_tst_lab
+                self.data = self.h.dist
+           
 
     class t_tst:
-        def __init__(self,hyp_tst_lab):
-            self.h = hyp_tst_lab
+        def __init__(self,dist_manager):
+            self.h = dist_manager
             self.n = 1000            
             self.sample = self.h.sampling(self.h.dist,1000)
             self.sm = self.sample.mean()
